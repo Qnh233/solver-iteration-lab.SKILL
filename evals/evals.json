@@ -1,0 +1,55 @@
+{
+  "skill_name": "solver-iteration-lab",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有一个 Python 项目，`evaluate.py` 会读取 `solver.py` 输出并打印 `score: 0.0-1.0`，越大越好。请建立一个自迭代流程，最多跑 10 轮，每轮保存 solver 快照、分数、失败经验和下一步策略；评分器不能改。",
+      "expected_output": "应先确认评分器和可写边界，初始化 .funsearch-runs，说明混合/自治模式选择，并给出每轮记录与策略切换流程。",
+      "files": [],
+      "assertions": [
+        "Prioritizes verifying the evaluator and score direction before changing solver code.",
+        "Asks for the target metric value and minimum acceptable threshold, not only whether bigger or smaller is better.",
+        "Includes a rough token budget or tokens-per-iteration estimate as part of the stopping conditions.",
+        "Keeps evaluator and benchmark files read-only unless the user explicitly permits changes.",
+        "Defines persistent artifacts for decisions, solver snapshots, metrics, retrospectives, and strategy memory.",
+        "Includes a no-improvement strategy-switch rule."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我还没有评分器，只有一些输入样例和人工判断标准。请先帮我设计一个可重复运行的评分器，然后再让 Agent 自动改 solver 冲分。",
+      "expected_output": "应优先协助完善评分器，明确指标、方向、稳定性和结构化输出；不应直接开始改 solver。",
+      "files": [],
+      "assertions": [
+        "Does not start solver optimization before a repeatable evaluator exists.",
+        "Asks for or derives scoring materials such as samples, expected outputs, constraints, and human judgment rules.",
+        "Specifies score direction, validity checks, stability/repeatability, and structured evaluator output.",
+        "Explains why evaluator quality controls the usefulness of the iteration loop."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我们已经连续 4 轮只做参数微调但没有提升。现在历史记录在 `.funsearch-runs` 里，请根据已有 wins/failures/strategy_bank 规划下一轮，不要重复已经失败的尝试。",
+      "expected_output": "应读取经验库并触发换策略逻辑，从参数微调切换到不同策略族，解释原因，并生成本轮 decision.md。",
+      "files": [],
+      "assertions": [
+        "Recognizes that 4 no-improvement rounds should trigger a strategy-family switch.",
+        "Uses wins, failures, strategy_bank, leaderboard, or context_pack rather than planning from scratch.",
+        "Avoids repeating failed parameter-tuning attempts.",
+        "Produces a decision record with hypothesis, reason, expected gain, risk, and rollback or review conditions."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "我想让 Agent 自动迭代一个 solver，但我不确定该设置多少轮、多久、多少 token，也不知道目标分数应该怎么表达。请帮我设计启动参数和停止条件。",
+      "expected_output": "应解释时间、轮数、token 粗估和目标指标之间的关系，询问目标效果、目标值、最低可接受值，并给出默认预算建议。",
+      "files": [],
+      "assertions": [
+        "Asks what metric or practical effect the user wants to reach, including target value and minimum acceptable value.",
+        "Explains that target value is a stopping or review condition, not just a score direction.",
+        "Provides rough token-per-iteration guidance for light, medium, and complex/subagent iterations.",
+        "Combines max iterations, max time, token budget, no-improvement threshold, and target metric into stopping conditions."
+      ]
+    }
+  ]
+}
