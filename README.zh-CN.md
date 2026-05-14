@@ -1,6 +1,6 @@
 # Solver Iteration Lab
 
-Solver Iteration Lab 是一个 Codex skill，用来让 Agent 围绕评分器持续迭代 solver。它的目标不是“让 Agent 随便改代码”，而是建立一个可审计、可复盘、可回滚、可复用经验的 FunSearch-like 工程循环。
+Solver Iteration Lab 是一个 Agent skill，用来让 Agent 围绕评分器持续迭代 solver。它的目标不是“让 Agent 随便改代码”，而是建立一个可审计、可复盘、可回滚、可复用经验的 FunSearch-like 工程循环。
 
 适用场景：
 
