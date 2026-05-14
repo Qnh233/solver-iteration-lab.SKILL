@@ -2,7 +2,7 @@
 
 [简体中文说明](README.zh-CN.md)
 
-Solver Iteration Lab is a Codex skill for evaluation-driven solver improvement. It helps an Agent run a controlled FunSearch-like loop: verify or build an evaluator, improve a solver, run the benchmark, record the result, analyze the failure or win, and reuse that experience in later iterations.
+Solver Iteration Lab is a Agent skill for evaluation-driven solver improvement. It helps an Agent run a controlled FunSearch-like loop: verify or build an evaluator, improve a solver, run the benchmark, record the result, analyze the failure or win, and reuse that experience in later iterations.
 
 The skill is designed for algorithm contests, benchmark optimization, heuristic solvers, code-generation evals, automatic tuning, leaderboard chasing, and any workflow where the solver should improve against a repeatable scoring function.
 
